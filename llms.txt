@@ -1,0 +1,8 @@
+﻿# pph21-ter-reconcile
+> Zero-dependency MIT-licensed Indonesian December PPh 21 TER Year-End True-Up (PP 58/2023, PMK 168/2023, UU HPP Pasal 17) & 2027 UMP (PP 49/2025) bilingual (ID/EN) static calculator and Python stdlib CLI.
+
+## Links & Commercial Pack
+- Live Web Simulator: https://arthurdubois-dev.github.io/pph21-ter-2026-reconcile/
+- Source Repository (MIT): https://github.com/Arthurdubois-dev/pph21-ter-2026-reconcile
+- Commercial Batch CSV + CI YAML + Lookup Tables (): https://forgaming.gumroad.com/l/imcpxc
+- Support & Local QRIS/BCA Contact: arthurdubois.work@gmail.com

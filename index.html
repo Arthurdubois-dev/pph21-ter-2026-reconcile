@@ -1,0 +1,436 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator PPh 21 Desember (TER PP 58/2023 vs Pasal 17) &amp; UMP 2027 (PP 49/2025)</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #131a26;
+      --border: #243044;
+      --text: #e6edf7;
+      --muted: #93a4bd;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 14px;
+    }
+    .container { max-width: 1020px; margin: 0 auto; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    h1 { margin: 4px 0; font-size: 22px; }
+    p.sub { margin: 0; color: var(--muted); font-size: 13.5px; }
+    .lang-btn {
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .field { margin-bottom: 12px; }
+    label {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input[type="number"], select {
+      width: 100%;
+      background: #0b0f17;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 14.5px;
+    }
+    .hero-box {
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.09);
+    }
+    .hero-box.over {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.11);
+    }
+    .hero-box.under {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.12);
+    }
+    .hero-title { font-size: 11.5px; text-transform: uppercase; color: var(--muted); }
+    .hero-val { font-size: 26px; font-weight: 800; margin: 4px 0; font-variant-numeric: tabular-nums; }
+    .metric {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 13.5px;
+    }
+    .metric:last-child { border-bottom: none; }
+    .metric strong { font-variant-numeric: tabular-nums; }
+    .ump-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .cta-card {
+      margin-top: 20px;
+      background: linear-gradient(135deg, #131c2e 0%, #18263d 100%);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #06101d;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+    }
+    footer {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge" id="badgeText">100% Client-Side &bull; Zero Data Upload &bull; PP 58/2023 &amp; PMK 168/2023</span>
+        <h1 id="mainTitle">Kalkulator Rekonsiliasi PPh 21 Desember 2026 (TER vs Pasal 17) &amp; Simulasi UMP 2027</h1>
+        <p class="sub" id="subTitle">Hitung selisih PPh 21 Masa Pajak Terakhir (Desember) antara potongan TER Jan–Nov dengan PPh 21 Setahun Pasal 17 + proyeksi UMP 2027 (PP 49/2025).</p>
+      </div>
+      <button class="lang-btn" id="langToggle">Switch to English</button>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h2 id="sec1Title">1. Data Penghasilan &amp; PTKP Pegawai Tetap (2026)</h2>
+        <div class="field">
+          <label for="ptkpStatus" id="lblPtkp">Status PTKP (Kategori TER PMK 168/2023)</label>
+          <select id="ptkpStatus">
+            <option value="TK/0">TK/0 — Rp 54.000.000 (TER Kategori A)</option>
+            <option value="TK/1">TK/1 — Rp 58.500.000 (TER Kategori A)</option>
+            <option value="K/0">K/0 — Rp 58.500.000 (TER Kategori A)</option>
+            <option value="TK/2">TK/2 — Rp 63.000.000 (TER Kategori B)</option>
+            <option value="TK/3">TK/3 — Rp 67.500.000 (TER Kategori B)</option>
+            <option value="K/1">K/1 — Rp 63.000.000 (TER Kategori B)</option>
+            <option value="K/2">K/2 — Rp 67.500.000 (TER Kategori B)</option>
+            <option value="K/3">K/3 — Rp 72.000.000 (TER Kategori C)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="monthlyGross" id="lblMonthly">Gaji Bruto Rutin per Bulan (Rp)</label>
+          <input type="number" id="monthlyGross" value="15000000" min="0" step="250000" />
+        </div>
+        <div class="field">
+          <label for="thrBonus" id="lblThr">Total THR / Bonus / Lembur Setahun 2026 (Rp)</label>
+          <input type="number" id="thrBonus" value="15000000" min="0" step="500000" />
+        </div>
+        <div class="field">
+          <label for="monthsWorked" id="lblMonths">Jumlah Bulan Bekerja di 2026 (1–12)</label>
+          <input type="number" id="monthsWorked" value="12" min="1" max="12" step="1" />
+        </div>
+        <div class="field">
+          <label for="pensionAnnual" id="lblPension">Iuran Pensiun / JHT Dibayar Pegawai Setahun (Rp)</label>
+          <input type="number" id="pensionAnnual" value="3600000" min="0" step="100000" />
+        </div>
+        <div class="field">
+          <label for="terPaidJanNov" id="lblPaid">Akumulasi PPh 21 TER Dipotong Jan–Nov 2026 (Rp — 0 = estimasi otomatis)</label>
+          <input type="number" id="terPaidJanNov" value="0" min="0" step="50000" />
+        </div>
+
+        <div class="ump-box">
+          <h2 id="umpTitle">Simulasi UMP 2027 (Formula PP 49/2025)</h2>
+          <div class="field">
+            <label for="ump2026" id="lblUmp2026">UMP / UMK 2026 Berlaku (Rp — Default DKI Jakarta Rp 5.729.876)</label>
+            <input type="number" id="ump2026" value="5729876" min="0" step="50000" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+            <div class="field">
+              <label for="inflasiPct" id="lblInf">Inflasi (%)</label>
+              <input type="number" id="inflasiPct" value="2.65" step="0.05" />
+            </div>
+            <div class="field">
+              <label for="pdbPct" id="lblPdb">Pertumbuhan Ekonomi (%)</label>
+              <input type="number" id="pdbPct" value="5.12" step="0.05" />
+            </div>
+            <div class="field">
+              <label for="alfaVal" id="lblAlfa">Indeks Alfa (0.50–0.90)</label>
+              <input type="number" id="alfaVal" value="0.75" min="0.50" max="0.90" step="0.05" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 id="sec2Title">2. Hasil Rekonsiliasi Desember 2026 &amp; Proyeksi UMP 2027</h2>
+        <div id="heroBox" class="hero-box">
+          <div class="hero-title" id="heroLabel">PPh 21 Masa Pajak Desember 2026 (Kurang / Lebih Bayar)</div>
+          <div id="decTaxVal" class="hero-val">Rp 0</div>
+          <div id="decNote" style="font-size:12.5px;color:var(--muted);"></div>
+        </div>
+
+        <div class="metric"><span id="mCat">Kategori TER PMK 168/2023</span><strong id="terCatOut">Kategori A</strong></div>
+        <div class="metric"><span id="mGross">Penghasilan Bruto Setahun (2026)</span><strong id="annualGrossOut">Rp 0</strong></div>
+        <div class="metric"><span id="mBiaya">Biaya Jabatan (5%, Maks Rp 500rb/bln)</span><strong id="biayaJabOut">Rp 0</strong></div>
+        <div class="metric"><span id="mNeto">Penghasilan Neto Setahun</span><strong id="netoOut">Rp 0</strong></div>
+        <div class="metric"><span id="mPtkp">PTKP Setahun</span><strong id="ptkpOut">Rp 0</strong></div>
+        <div class="metric"><span id="mPkp">PKP (Dibulatkan Ribuan ke Bawah)</span><strong id="pkpOut">Rp 0</strong></div>
+        <div class="metric"><span id="mPph17">PPh 21 Terutang Setahun (Tarif Pasal 17)</span><strong id="pph17Out">Rp 0</strong></div>
+        <div class="metric"><span id="mTerJanNov">Total PPh 21 TER Jan–Nov 2026</span><strong id="terJanNovOut">Rp 0</strong></div>
+        <div class="metric"><span id="mUmp2027">Proyeksi UMP 2027 (PP 49/2025)</span><strong id="ump2027Out">Rp 0</strong></div>
+      </div>
+    </div>
+
+    <div class="cta-card">
+      <div>
+        <strong style="font-size:15px;display:block;margin-bottom:4px;" id="ctaHead">Rekonsiliasi Massal Ratusan Pegawai &amp; Validasi XML Coretax DJP?</strong>
+        <span style="font-size:13px;color:var(--muted);" id="ctaSub">Dapatkan Paket Pro Rekonsiliasi PPh 21 Desember + CSV Batch Processor + Tabel TER/PTKP + CI YAML ($29 Gumroad / QRIS / Bank BCA).</span>
+      </div>
+      <a class="cta-btn" id="ctaBtn" href="https://forgaming.gumroad.com/l/imcpxc" target="_blank" rel="noopener">Unduh Paket Pro ($29)</a>
+    </div>
+
+    <footer id="footerText">
+      100% kalkulasi lokal di browser (tanpa unggah data gaji/NPWP). Referensi: PP 58/2023, PMK 168/2023, UU HPP Pasal 17, PP 49/2025. Kontak / QRIS / BCA: arthurdubois.work@gmail.com
+    </footer>
+  </div>
+
+  <script>
+    const PTKP_MAP = {
+      "TK/0": { ptkp: 54000000, cat: "A" },
+      "TK/1": { ptkp: 58500000, cat: "A" },
+      "K/0":  { ptkp: 58500000, cat: "A" },
+      "TK/2": { ptkp: 63000000, cat: "B" },
+      "TK/3": { ptkp: 67500000, cat: "B" },
+      "K/1":  { ptkp: 63000000, cat: "B" },
+      "K/2":  { ptkp: 67500000, cat: "B" },
+      "K/3":  { ptkp: 72000000, cat: "C" }
+    };
+
+    const TER_TABLES = {
+      A: [
+       , [5650000, 0.0025], [5950000, 0.005], [6300000, 0.0075],
+        [6750000, 0.01], [7500000, 0.0125], [8550000, 0.015], [9650000, 0.0175],
+        [10050000, 0.02], [10350000, 0.0225], [10700000, 0.025], [11050000, 0.03],
+        [11600000, 0.035], [12500000, 0.04], [13750000, 0.05], [15100000, 0.06],
+        [16950000, 0.07], [19750000, 0.08], [24150000, 0.09], [26450000, 0.10],
+        [28000000, 0.11], [30050000, 0.12], [32400000, 0.13], [35400000, 0.14],
+        [39100000, 0.15], [43850000, 0.16], [47800000, 0.17], [51400000, 0.18],
+        [56300000, 0.19], [62200000, 0.20], [68600000, 0.21], [77500000, 0.22],
+        [89000000, 0.23], [103000000, 0.24], [125000000, 0.25], [157000000, 0.26],
+        [206000000, 0.27], [337000000, 0.28], [454000000, 0.29], [550000000, 0.30],
+        [695000000, 0.31], [910000000, 0.32], [1400000000, 0.33], [Infinity, 0.34]
+      ],
+      B: [
+       , [6500000, 0.0025], [6850000, 0.005], [7300000, 0.0075],
+        [9200000, 0.01], [10750000, 0.015], [11250000, 0.02], [11600000, 0.025],
+        [12600000, 0.03], [13600000, 0.04], [14950000, 0.05], [16400000, 0.06],
+        [18450000, 0.07], [21850000, 0.08], [26000000, 0.09], [27700000, 0.10],
+        [29350000, 0.11], [31450000, 0.12], [33950000, 0.13], [37100000, 0.14],
+        [41100000, 0.15], [45800000, 0.16], [49500000, 0.17], [53800000, 0.18],
+        [58500000, 0.19], [64000000, 0.20], [71000000, 0.21], [80000000, 0.22],
+        [93000000, 0.23], [109000000, 0.24], [129000000, 0.25], [163000000, 0.26],
+        [211000000, 0.27], [374000000, 0.28], [459000000, 0.29], [555000000, 0.30],
+        [704000000, 0.31], [957000000, 0.32], [1405000000, 0.33], [Infinity, 0.34]
+      ],
+      C: [
+       , [6950000, 0.0025], [7350000, 0.005], [7800000, 0.0075],
+        [8850000, 0.01], [9800000, 0.0125], [10950000, 0.015], [11200000, 0.0175],
+        [12050000, 0.02], [12950000, 0.03], [14150000, 0.04], [15550000, 0.05],
+        [17050000, 0.06], [19500000, 0.07], [22700000, 0.08], [26600000, 0.09],
+        [28100000, 0.10], [30100000, 0.11], [32600000, 0.12], [35400000, 0.13],
+        [38900000, 0.14], [43000000, 0.15], [47400000, 0.16], [51200000, 0.17],
+        [55800000, 0.18], [60400000, 0.19], [66700000, 0.20], [74500000, 0.21],
+        [83200000, 0.22], [95600000, 0.23], [110000000, 0.24], [134000000, 0.25],
+        [169000000, 0.26], [221000000, 0.27], [390000000, 0.28], [463000000, 0.29],
+        [561000000, 0.30], [709000000, 0.31], [965000000, 0.32], [1419000000, 0.33],
+        [Infinity, 0.34]
+      ]
+    };
+
+    function getTerRate(cat, gross) {
+      for (const [cap, rate] of TER_TABLES[cat]) {
+        if (gross <= cap) return rate;
+      }
+      return 0.34;
+    }
+
+    function calcPasal17(pkp) {
+      if (pkp <= 0) return 0;
+      const tiers = [
+       ,
+       ,
+       ,
+       ,
+        [Infinity, 0.35]
+      ];
+      let tax = 0, prev = 0;
+      for (const [cap, rate] of tiers) {
+        if (pkp > prev) {
+          tax += (Math.min(pkp, cap) - prev) * rate;
+          prev = cap;
+        } else {
+          break;
+        }
+      }
+      return Math.floor(tax);
+    }
+
+    function fmtIdr(n) {
+      const sign = n < 0 ? "-" : "";
+      return sign + "Rp " + Math.round(Math.abs(n)).toLocaleString("id-ID");
+    }
+
+    let lang = "id";
+
+    function recalculate() {
+      const status = document.getElementById("ptkpStatus").value;
+      const monthlyGross = Math.max(0, Number(document.getElementById("monthlyGross").value) || 0);
+      const thrBonus = Math.max(0, Number(document.getElementById("thrBonus").value) || 0);
+      const monthsWorked = Math.min(12, Math.max(1, Math.floor(Number(document.getElementById("monthsWorked").value) || 12)));
+      const pensionAnnual = Math.max(0, Number(document.getElementById("pensionAnnual").value) || 0);
+      const manualJanNov = Math.max(0, Number(document.getElementById("terPaidJanNov").value) || 0);
+
+      const { ptkp, cat } = PTKP_MAP[status];
+      const annualGross = monthlyGross * monthsWorked + thrBonus;
+      const maxBiayaJab = 500000 * monthsWorked;
+      const biayaJab = Math.min(annualGross * 0.05, maxBiayaJab);
+      const neto = Math.max(0, annualGross - biayaJab - pensionAnnual);
+      const rawPkp = Math.max(0, neto - ptkp);
+      const pkp = Math.floor(rawPkp / 1000) * 1000;
+      const pph17Annual = calcPasal17(pkp);
+
+      let terJanNov = manualJanNov;
+      if (manualJanNov === 0 && monthsWorked > 1) {
+        const preDecMonths = monthsWorked - 1;
+        const regularMonths = Math.max(0, preDecMonths - 1);
+        const regRate = getTerRate(cat, monthlyGross);
+        const thrMonthGross = monthlyGross + thrBonus;
+        const thrRate = getTerRate(cat, thrMonthGross);
+        terJanNov = Math.round(monthlyGross * regRate * regularMonths + (preDecMonths >= 1 ? thrMonthGross * thrRate : 0));
+      }
+
+      const decTax = pph17Annual - terJanNov;
+
+      const ump2026 = Math.max(0, Number(document.getElementById("ump2026").value) || 0);
+      const inf = Number(document.getElementById("inflasiPct").value) || 0;
+      const pdb = Number(document.getElementById("pdbPct").value) || 0;
+      const alfa = Number(document.getElementById("alfaVal").value) || 0.75;
+      const kenaikanPct = (inf + pdb * alfa) / 100;
+      const ump2027 = Math.round(ump2026 * (1 + kenaikanPct));
+
+      document.getElementById("terCatOut").textContent = (lang === "id" ? "Kategori " : "Category ") + cat;
+      document.getElementById("annualGrossOut").textContent = fmtIdr(annualGross);
+      document.getElementById("biayaJabOut").textContent = fmtIdr(biayaJab);
+      document.getElementById("netoOut").textContent = fmtIdr(neto);
+      document.getElementById("ptkpOut").textContent = fmtIdr(ptkp);
+      document.getElementById("pkpOut").textContent = fmtIdr(pkp);
+      document.getElementById("pph17Out").textContent = fmtIdr(pph17Annual);
+      document.getElementById("terJanNovOut").textContent = fmtIdr(terJanNov);
+      document.getElementById("ump2027Out").textContent = fmtIdr(ump2027) + " (+" + (kenaikanPct * 100).toFixed(2) + "%)";
+
+      const heroBox = document.getElementById("heroBox");
+      const decVal = document.getElementById("decTaxVal");
+      const decNote = document.getElementById("decNote");
+      decVal.textContent = fmtIdr(decTax);
+
+      if (decTax < 0) {
+        heroBox.className = "hero-box over";
+        decNote.textContent = lang === "id"
+          ? "LEBIH BAYAR (" + fmtIdr(Math.abs(decTax)) + "): Wajib dikembalikan pemberi kerja kepada pegawai maksimal akhir Januari 2027 (PMK 168/2023)."
+          : "OVERPAID (" + fmtIdr(Math.abs(decTax)) + "): Employer must refund excess withholding to employee by end of January 2027 (PMK 168/2023).";
+      } else {
+        heroBox.className = "hero-box under";
+        decNote.textContent = lang === "id"
+          ? "KURANG BAYAR DESEMBER (" + fmtIdr(decTax) + "): Dipotong pada slip gaji Desember 2026 sebagai pelunasan PPh 21 Pasal 17 setahun."
+          : "DECEMBER BALANCE DUE (" + fmtIdr(decTax) + "): Withheld on December 2026 payroll to settle full-year Article 17 tax liability.";
+      }
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "id" ? "en" : "id";
+      document.getElementById("langToggle").textContent = lang === "id" ? "Switch to English" : "Ganti ke Bahasa Indonesia";
+      document.getElementById("mainTitle").textContent = lang === "id"
+        ? "Kalkulator Rekonsiliasi PPh 21 Desember 2026 (TER vs Pasal 17) & Simulasi UMP 2027"
+        : "Indonesia December 2026 PPh 21 True-Up (TER vs Article 17) & 2027 UMP Simulator";
+      document.getElementById("subTitle").textContent = lang === "id"
+        ? "Hitung selisih PPh 21 Masa Pajak Terakhir (Desember) antara potongan TER Jan–Nov dengan PPh 21 Setahun Pasal 17 + proyeksi UMP 2027 (PP 49/2025)."
+        : "Reconcile December final tax-period PPh 21 (Jan–Nov TER withholding vs. full-year Article 17 progressive tax) + 2027 minimum wage (PP 49/2025).";
+      document.getElementById("sec1Title").textContent = lang === "id" ? "1. Data Penghasilan & PTKP Pegawai Tetap (2026)" : "1. 2026 Employee Income & PTKP Baseline";
+      document.getElementById("sec2Title").textContent = lang === "id" ? "2. Hasil Rekonsiliasi Desember 2026 & Proyeksi UMP 2027" : "2. December 2026 Reconciliation & 2027 UMP Output";
+      document.getElementById("ctaHead").textContent = lang === "id" ? "Rekonsiliasi Massal Ratusan Pegawai & Validasi XML Coretax DJP?" : "Batch Reconcile Hundreds of Employees & Coretax DJP XML?";
+      document.getElementById("ctaBtn").textContent = lang === "id" ? "Unduh Paket Pro ($29)" : "Get Pro Pack ($29)";
+      recalculate();
+    });
+
+    document.querySelectorAll("input, select").forEach(el => el.addEventListener("input", recalculate));
+    recalculate();
+  </script>
+</body>
+</html>
+
+
